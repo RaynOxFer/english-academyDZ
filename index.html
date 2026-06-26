@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Journey to Fluent English With miss meriem</title>
+<meta name="description" content="A professional English foundation program for children from A1 to B1 with modern lessons, direct registration, and parent follow-up.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23012169'/%3E%3Cpath fill='%23ffffff' d='M50 20L10 40L50 60L90 40L50 20Z' stroke='%23c8102e' stroke-width='2'/%3E%3Cpath fill='%23ffffff' d='M20 45L20 70L50 85L80 70L80 45L50 60L20 45Z'/%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+.lang-modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(1,26,84,0.72);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  animation: overlayIn 0.4s ease both;
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lang-modal-overlay.hiding {
+  animation: overlayOut 0.5s ease forwards;
+}
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.lang-modal {
+  background: white;
+  border-radius: 28px;
+  padding: 48px 40px 40px;
+  max-width: 460px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(1,33,105,0.35), 0 0 0 1px rgba(255,255,255,0.12);
+  animation: modalIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  position: relative;
+  overflow: hidden;
+}
+.lang-modal::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #012169, #c8102e, #012169);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.82) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.lang-modal-emoji {
+  font-size: 56px; margin-bottom: 16px;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.lang-modal h2 {
+  font-size: 22px; font-weight: 900;
+  color: #001a57; margin-bottom: 6px;
+  font-family: 'Cairo', sans-serif;
+}
+.lang-modal p {
+  font-size: 14px; color: #6d7aa6;
+  margin-bottom: 32px; line-height: 1.7;
+  font-family: 'Cairo', sans-serif;
+}
+.lang-modal-btns {
+  display: flex; gap: 16px; justify-content: center;
+}
+.lang-choice-btn {
+  flex: 1; padding: 18px 12px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  cursor: pointer; transition: all 0.25s;
+  font-family: 'Cairo', sans-serif; font-weight: 800;
+  font-size: 15px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.lang-choice-btn .flag-emoji {
+  font-size: 42px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));
+  transition: transform 0.25s;
+}
+.lang-choice-btn:hover .flag-emoji {
+  transform: scale(1.15) rotate(-4deg);
+}
+.lang-choice-btn.english-btn {
+  background: linear-gradient(145deg, #f0f4ff, #e6ecff);
+  border-color: rgba(1,33,105,0.15);
+  color: #012169;
+}
+.lang-choice-btn.english-btn:hover {
+  background: linear-gradient(145deg, #012169, #1d4f91);
+  color: white;
+  border-color: #012169;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(1,33,105,0.3);
+}
+.lang-choice-btn.arabic-btn {
+  background: linear-gradient(145deg, #fff5f6, #ffe8eb);
+  border-color: rgba(200,16,46,0.15);
+  color: #9f0c22;
+}
+.lang-choice-btn.arabic-btn:hover {
+  background: linear-gradient(145deg, #c8102e, #e04a5f);
+  color: white;
+  border-color: #c8102e;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(200,16,46,0.3);
+}
+.lang-choice-btn .btn-label {
+  font-size: 16px; font-weight: 900;
+}
+.lang-choice-btn .btn-sublabel {
+  font-size: 11px; opacity: 0.7; font-weight: 600;
+}
+
+/* ─── BOTTOM LANG SWITCHER ─── */
+.bottom-lang-bar {
+  position: fixed;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  transition: bottom 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.bottom-lang-bar.visible {
+  bottom: 24px;
+}
+.bottom-lang-switcher {
+  background: rgba(1,33,105,0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50px;
+  padding: 8px 8px 8px 20px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 8px 32px rgba(1,33,105,0.4), 0 0 0 1px rgba(255,255,255,0.08);
+}
+body.rtl .bottom-lang-switcher {
+  padding: 8px 20px 8px 8px;
+}
+.bottom-lang-label {
+  color: rgba(255,255,255,0.75);
+  font-size: 13px; font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  white-space: nowrap;
+}
+.bottom-lang-toggle {
+  background: linear-gradient(135deg, #c8102e, #e04a5f);
+  border: none; border-radius: 40px;
+  padding: 9px 18px;
+  color: white; font-size: 13px; font-weight: 800;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.bottom-lang-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(200,16,46,0.5);
+}
+.bottom-lang-toggle .toggle-flag {
+  font-size: 18px;
+}
+
+/* ─── ROOT VARS ─── */
+:root {
+  --blue: #012169;
+  --blue-light: #1d4f91;
+  --blue-dark: #001a57;
+  --gold: #c8102e;
+  --gold-dark: #9f0c22;
+  --gold-light: #e53b53;
+  --white: #ffffff;
+  --off-white: #f7f9ff;
+  --gray: #edf2ff;
+  --text-dark: #001a57;
+  --text-mid: #334a7d;
+  --text-light: #6d7aa6;
+  --shadow: 0 8px 32px rgba(1,33,105,0.13);
+  --shadow-lg: 0 16px 48px rgba(1,33,105,0.18);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xl: 28px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  direction: ltr;
+  transition: all 0.3s ease;
+}
+
+.language-transition {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.language-transition.fade-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+body.rtl {
+  direction: rtl;
+  text-align: right;
+}
+body.rtl .hero-visual {
+  left: auto;
+  right: 75%;
+  transition: left 0.4s ease, right 0.4s ease;
+}
+body.rtl .hero-content { text-align: right; }
+body.rtl .hero-subtitle { margin-left: auto; margin-right: 0; }
+body.rtl .hero-stats { justify-content: flex-end; }
+body.rtl .hero-btns { justify-content: flex-start; }
+body.rtl .btn-primary i,
+body.rtl .btn-secondary i {
+  margin-left: 0;
+  margin-right: 8px;
+  transform: scaleX(-1);
+}
+body.rtl .fa-chevron-right,
+body.rtl .fa-arrow-right,
+body.rtl .fa-long-arrow-alt-right {
+  transform: scaleX(-1);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; right: 0; left: 0; z-index: 1000;
+  background: rgba(1,33,105,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  box-shadow: 0 2px 20px rgba(1,33,105,0.3);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo .logo-icon {
+  width: 44px; height: 44px;
+  background: var(--gold);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--blue);
+}
+.nav-logo .logo-img {
+  width: 44px; height: 44px; display: block; border-radius: 12px;
+  object-fit: contain; background: transparent; box-shadow: none;
+}
+.nav-logo span {
+  color: white; font-size: 15px; font-weight: 700; line-height: 1.3;
+}
+.nav-links {
+  display: flex; gap: 28px; list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85); text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; right: 0;
+  width: 0; height: 2px; background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--gold); color: var(--blue) !important;
+  padding: 8px 20px; border-radius: 8px; font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--blue) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 5px;
+}
+.hamburger span {
+  width: 24px; height: 2.5px; background: white; border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none; position: fixed; top: 70px; right: 0; left: 0;
+  background: var(--blue); padding: 20px 5%;
+  flex-direction: column; gap: 0; z-index: 999;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: white; text-decoration: none; padding: 14px 0; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.mobile-menu a:last-child { border-bottom: none; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(1,33,105,0.96) 0%, rgba(29,79,145,0.88) 50%, rgba(200,16,46,0.82) 100%),
+    url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex; align-items: center;
+  padding: 100px 5% 60px;
+  position: relative; overflow: hidden;
+}
+.hero-bg-shapes {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%;
+  background: rgba(200,16,46,0.09);
+  animation: float 6s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -80px; animation-delay: 0s; }
+.hero-circle:nth-child(2) { width: 250px; height: 250px; bottom: 50px; right: -60px; animation-delay: 2s; }
+.hero-circle:nth-child(3) { width: 150px; height: 150px; top: 40%; left: 40%; animation-delay: 4s; background: rgba(255,255,255,0.08); }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.03); }
+}
+.floating-letters {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.fl {
+  position: absolute; font-family: 'Cairo', sans-serif;
+  font-weight: 900; color: rgba(255,255,255,0.12);
+  animation: floatLetter 8s ease-in-out infinite;
+  user-select: none;
+}
+.fl:nth-child(1) { font-size: 80px; top: 10%; left: 5%; animation-delay: 0s; }
+.fl:nth-child(2) { font-size: 60px; top: 60%; left: 10%; animation-delay: 1.5s; }
+.fl:nth-child(3) { font-size: 100px; top: 20%; right: 5%; animation-delay: 3s; color: rgba(200,16,46,0.12); }
+.fl:nth-child(4) { font-size: 50px; bottom: 20%; right: 15%; animation-delay: 2s; }
+.fl:nth-child(5) { font-size: 70px; bottom: 10%; left: 30%; animation-delay: 4s; }
+@keyframes floatLetter {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  33% { transform: translateY(-30px) rotate(5deg); opacity: 0.7; }
+  66% { transform: translateY(-15px) rotate(-3deg); opacity: 0.9; }
+}
+.hero-content {
+  position: relative; z-index: 2;
+  animation: slideUp 0.8s ease both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,16,46,0.16); border: 1px solid rgba(255,255,255,0.22);
+  color: var(--gold); padding: 8px 16px; border-radius: 50px;
+  font-size: 13px; font-weight: 700; margin-bottom: 24px;
+}
+.hero-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900; color: white; line-height: 1.25;
+  margin-bottom: 20px;
+}
+.hero-title .highlight { color: #ffffff; position: relative; }
+.hero-subtitle {
+  font-size: 16px; color: rgba(255,255,255,0.8);
+  line-height: 1.8; margin-bottom: 36px; max-width: 540px;
+}
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--gold); color: var(--white);
+  padding: 14px 32px; border-radius: 12px;
+  font-size: 16px; font-weight: 800; font-family: 'Cairo', sans-serif;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(200,16,46,0.4);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,16,46,0.5);
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 12px 28px; border-radius: 12px;
+  font-size: 16px; font-weight: 700; font-family: 'Cairo', sans-serif;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s; cursor: pointer;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 48px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.hero-stat .num {
+  font-size: 28px; font-weight: 900; color: var(--gold);
+}
+.hero-stat .lbl {
+  font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 600;
+}
+.hero-visual {
+  position: absolute; left: 75%; top: 40%; transform: translateY(-50%);
+  z-index: 1;
+  animation: slideUp 0.8s ease 0.2s both;
+  transition: left 0.4s ease, right 0.4s ease;
+}
+.hero-illustration {
+  width: 320px; height: 320px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 120px;
+  border: 2px solid rgba(200,16,46,0.2);
+  position: relative;
+}
+.hero-illustration::before {
+  content: '';
+  position: absolute; inset: -15px;
+  border-radius: 50%;
+  border: 1px dashed rgba(200,16,46,0.3);
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ─── SECTION COMMON ─── */
+section { padding: 80px 5%; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(36,28,114,0.08); color: var(--blue);
+  padding: 6px 16px; border-radius: 50px; font-size: 12px; font-weight: 700;
+  margin-bottom: 12px; border: 1px solid rgba(36,28,114,0.12);
+}
+.section-title {
+  font-size: clamp(26px, 4vw, 40px); font-weight: 900;
+  color: var(--text-dark); margin-bottom: 12px; line-height: 1.3;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--text-mid); line-height: 1.8;
+  max-width: 580px; margin: 0 auto 52px;
+}
+.text-center { text-align: center; }
+
+/* ─── FEATURES ─── */
+#features { background: var(--off-white); }
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 12px;
+}
+.feature-card {
+  background: white; border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s; cursor: default;
+  border: 1px solid rgba(1,33,105,0.06);
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: ''; position: absolute;
+  top: 0; right: 0; left: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s;
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; font-size: 24px; margin-bottom: 16px;
+  color: var(--gold);
+}
+.feature-title { font-size: 17px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+.feature-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+
+/* ─── COURSES ─── */
+#courses { background: white; }
+.courses-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px; margin-top: 12px;
+}
+.course-card {
+  border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  transition: all 0.3s; border: 1px solid rgba(1,33,105,0.08);
+  position: relative;
+}
+.course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.course-header {
+  padding: 28px 24px 20px;
+  text-align: center; position: relative;
+}
+.course-card:nth-child(1) .course-header { background: linear-gradient(135deg, #241C72, #4035a8); }
+.course-card:nth-child(2) .course-header { background: linear-gradient(135deg, var(--gold), #e04a5f); }
+.course-card:nth-child(3) .course-header { background: linear-gradient(135deg, var(--blue-light), var(--gold)); }
+.course-card:nth-child(2) .course-header .course-level,
+.course-card:nth-child(2) .course-header .course-name { color: var(--white); }
+.course-badge {
+  position: absolute; top: 12px; left: 16px;
+  background: rgba(255,255,255,0.2); color: white;
+  padding: 4px 10px; border-radius: 50px; font-size: 11px; font-weight: 700;
+}
+.course-card:nth-child(2) .course-badge { color: var(--white); background: rgba(255,255,255,0.22); }
+.course-emoji { font-size: 48px; margin-bottom: 8px; }
+.course-level { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 1px; }
+.course-name { font-size: 22px; font-weight: 900; color: white; margin: 4px 0; }
+.course-body { background: white; padding: 24px; }
+.course-features { list-style: none; margin-bottom: 24px; }
+.course-features li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(36,28,114,0.06);
+  font-size: 14px; color: var(--text-mid);
+}
+.course-features li:last-child { border-bottom: none; }
+.check-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 11px; color: var(--gold);
+}
+.btn-course {
+  width: 100%; padding: 13px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  color: white; border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 800; font-family: 'Cairo', sans-serif;
+  cursor: pointer; transition: all 0.3s;
+}
+.btn-course:hover { opacity: 0.9; transform: translateY(-1px); }
+.course-card:nth-child(2) .btn-course {
+  background: linear-gradient(135deg, var(--gold), #e04a5f);
+  color: white;
+}
+
+/* ─── DISCOUNT ─── */
+#discount {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--gold) 100%);
+  text-align: center; padding: 80px 5%;
+  position: relative; overflow: hidden;
+}
+.discount-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(200,16,46,0.12) 0%, transparent 60%),
+              radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);
+}
+.discount-content { position: relative; z-index: 2; }
+.discount-badge-wrap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 120px; height: 120px;
+  background: var(--gold);
+  border-radius: 50%; margin-bottom: 24px;
+  box-shadow: 0 0 0 12px rgba(200,16,46,0.18), 0 0 0 24px rgba(1,33,105,0.1);
+  animation: pulse 2.5s ease-in-out infinite;
+  font-size: 48px;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 12px rgba(200,16,46,0.18), 0 0 0 24px rgba(1,33,105,0.1); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(200,16,46,0.14), 0 0 0 32px rgba(1,33,105,0.08); }
+}
+.discount-percent {
+  font-size: clamp(60px, 10vw, 100px); font-weight: 900; color: var(--gold);
+  line-height: 1; margin-bottom: 8px;
+}
+.discount-title { font-size: 26px; font-weight: 800; color: white; margin-bottom: 12px; }
+.discount-desc { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+.countdown {
+  display: flex; gap: 16px; justify-content: center; margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.cd-box {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(244,196,48,0.3);
+  border-radius: 12px; padding: 16px 20px;
+  min-width: 80px; text-align: center;
+}
+.cd-num {
+  font-size: 36px; font-weight: 900; color: var(--gold);
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.cd-lbl { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; margin-top: 4px; }
+
+/* ─── REGISTRATION ─── */
+#registration { background: var(--off-white); }
+.reg-container {
+  max-width: 720px; margin: 0 auto;
+  background: white; border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.reg-header {
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  padding: 36px 40px; text-align: center;
+}
+.reg-header h3 { font-size: 24px; font-weight: 900; color: white; margin-bottom: 6px; }
+.reg-header p { font-size: 14px; color: rgba(255,255,255,0.75); }
+.reg-form { padding: 40px; }
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 13px; font-weight: 700; color: var(--text-dark);
+}
+.form-group label span { color: #e74c3c; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(1,33,105,0.15);
+  border-radius: 10px; font-size: 14px; font-family: 'Cairo', sans-serif;
+  color: var(--text-dark); background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+body.rtl .form-group input,
+body.rtl .form-group select,
+body.rtl .form-group textarea {
+  direction: rtl;
+  text-align: right;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(1,33,105,0.08);
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+.price-info {
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 10px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.price-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 5px;
+}
+.price-amount {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.price-amount small {
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-submit {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  color: white; border: none; border-radius: 12px;
+  font-size: 17px; font-weight: 800; font-family: 'Cairo', sans-serif;
+  cursor: pointer; transition: all 0.3s; margin-top: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 4px 20px rgba(36,28,114,0.35);
+}
+.btn-submit:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(36,28,114,0.4); }
+.success-msg {
+  display: none; text-align: center; padding: 40px;
+}
+.success-msg.show { display: block; }
+.success-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; margin: 0 auto 20px; color: white;
+}
+.success-msg h4 { font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+.success-msg p { font-size: 15px; color: var(--text-mid); }
+
+/* ─── GALLERY ─── */
+#gallery { background: white; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px; margin-top: 12px;
+}
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--blue), var(--gold));
+  position: relative; cursor: pointer;
+  transition: transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item .gi-emoji { font-size: 64px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+.gallery-item .gi-label {
+  position: absolute; bottom: 0; right: 0; left: 0;
+  background: linear-gradient(0deg, rgba(36,28,114,0.9) 0%, transparent 100%);
+  padding: 16px; color: white; font-size: 13px; font-weight: 700; text-align: center;
+}
+.gallery-item:nth-child(2) { background: linear-gradient(135deg, var(--blue-light), var(--blue)); }
+.gallery-item:nth-child(3) { background: linear-gradient(135deg, var(--gold), var(--blue)); }
+.gallery-item:nth-child(4) { background: linear-gradient(135deg, var(--blue-dark), var(--gold)); }
+.gallery-item:nth-child(5) { background: linear-gradient(135deg, var(--gold-dark), var(--blue)); }
+.gallery-item:nth-child(6) { background: linear-gradient(135deg, var(--blue-light), var(--gold)); }
+
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,8,40,0.95); align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-content {
+  background: white; border-radius: var(--radius-xl);
+  padding: 48px; text-align: center; max-width: 420px; width: 90%;
+}
+.lightbox-close {
+  position: absolute; top: 24px; left: 24px;
+  background: rgba(255,255,255,0.1); border: none; border-radius: 50%;
+  width: 44px; height: 44px; cursor: pointer; font-size: 20px; color: white;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--off-white); }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 12px;
+}
+.testimonial-card {
+  background: white; border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow);
+  border: 1px solid rgba(1,33,105,0.06);
+  transition: transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.testimonial-card:hover { transform: translateY(-4px); }
+.testimonial-card::before {
+  content: '❝'; position: absolute; top: 12px; left: 20px;
+  font-size: 60px; color: rgba(1,33,105,0.06); font-family: Georgia, serif;
+  line-height: 1;
+}
+.stars { font-size: 18px; color: var(--gold); margin-bottom: 12px; letter-spacing: 2px; }
+.testimonial-text { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 20px; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: var(--gold);
+}
+.author-name { font-size: 14px; font-weight: 800; color: var(--text-dark); }
+.author-role { font-size: 12px; color: var(--text-light); }
+
+/* ─── FAQ ─── */
+#faq { background: white; }
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid rgba(1,33,105,0.1);
+  border-radius: var(--radius-sm); margin-bottom: 12px;
+  overflow: hidden; transition: all 0.3s;
+}
+.faq-item.open { box-shadow: var(--shadow); }
+.faq-q {
+  padding: 18px 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 15px; font-weight: 700; color: var(--text-dark);
+  user-select: none; gap: 12px;
+  background: white; transition: background 0.2s;
+}
+.faq-q:hover { background: var(--off-white); }
+.faq-item.open .faq-q { background: var(--blue); color: white; }
+.faq-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(36,28,114,0.08); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: transform 0.3s;
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); background: rgba(255,255,255,0.2); }
+.faq-a {
+  display: none; padding: 16px 20px;
+  font-size: 14px; color: var(--text-mid); line-height: 1.8;
+  background: rgba(1,33,105,0.02);
+  border-top: 1px solid rgba(1,33,105,0.06);
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--off-white); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; align-items: start; max-width: 960px; margin: 0 auto;
+}
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-card {
+  background: white; border-radius: var(--radius);
+  padding: 20px; display: flex; gap: 16px; align-items: center;
+  box-shadow: var(--shadow); border: 1px solid rgba(1,33,105,0.06);
+  text-decoration: none; transition: all 0.3s;
+}
+.contact-card:hover { transform: translateX(-4px); box-shadow: var(--shadow-lg); }
+.contact-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.ci-phone { background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: white; }
+.ci-wa { background: linear-gradient(135deg, var(--gold), var(--blue-light)); color: white; }
+.ci-email { background: linear-gradient(135deg, var(--blue-dark), var(--gold)); color: white; }
+.ci-location { background: linear-gradient(135deg, var(--gold), var(--blue)); color: white; }
+.contact-label { font-size: 12px; color: var(--text-light); font-weight: 600; }
+.contact-value { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.map-container {
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); height: 300px;
+}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float {
+  position: fixed; bottom: 28px; left: 28px; z-index: 998;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: white; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(1,33,105,0.35);
+  transition: all 0.3s; animation: waPulse 2.5s ease-in-out infinite;
+}
+.wa-float:hover { transform: scale(1.1); background: linear-gradient(135deg, var(--gold), var(--blue)); }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(1,33,105,0.35), 0 0 0 0 rgba(200,16,46,0.25); }
+  50% { box-shadow: 0 4px 20px rgba(1,33,105,0.35), 0 0 0 14px rgba(200,16,46,0); }
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  padding: 60px 5% 24px;
+  color: rgba(255,255,255,0.7);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 48px;
+}
+.footer-brand .logo-text {
+  font-size: 18px; font-weight: 900; color: white; margin-bottom: 12px;
+}
+.footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+.footer-social {
+  display: flex; gap: 10px; margin-top: 20px;
+}
+.social-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  color: white; text-decoration: none; font-size: 14px;
+  transition: all 0.2s;
+}
+.social-btn:hover { background: var(--gold); color: white; transform: translateY(-2px); }
+.footer-col h5 { font-size: 14px; font-weight: 800; color: white; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 20px; text-align: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+}
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-visual { display: none; }
+  .hero-content { max-width: 100%; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  body.rtl .hero-visual { display: none; }
+  .lang-modal-btns { flex-direction: column; }
+  .lang-choice-btn { flex-direction: row; padding: 14px 20px; gap: 16px; }
+  .lang-choice-btn .flag-emoji { font-size: 32px; }
+}
+@media (max-width: 600px) {
+  section { padding: 60px 4%; }
+  .hero-stats { gap: 20px; }
+  .countdown { gap: 10px; }
+  .cd-box { min-width: 64px; padding: 12px 14px; }
+  .cd-num { font-size: 26px; }
+  .price-amount { font-size: 22px; }
+  .bottom-lang-bar { width: calc(100% - 32px); }
+  .bottom-lang-switcher { width: 100%; justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LANGUAGE WELCOME MODAL
+══════════════════════════════════════════ -->
+<div class="lang-modal-overlay" id="langModalOverlay">
+  <div class="lang-modal">
+    <div class="lang-modal-emoji">👋</div>
+    <h2 id="modalTitle">Welcome! / أهلاً وسهلاً!</h2>
+    <p id="modalSubtitle">Choose your preferred language to continue<br>اختر لغتك المفضلة للمتابعة</p>
+    <div class="lang-modal-btns">
+      <button class="lang-choice-btn english-btn" onclick="chooseLang('en')">
+        <span class="flag-emoji">🇺🇸</span>
+        <span class="btn-label">English</span>
+        <span class="btn-sublabel">Continue in English</span>
+      </button>
+      <button class="lang-choice-btn arabic-btn" onclick="chooseLang('ar')">
+        <span class="flag-emoji">🇸🇦</span>
+        <span class="btn-label">العربية</span>
+        <span class="btn-sublabel">تابع بالعربية</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BOTTOM LANGUAGE SWITCHER BAR
+══════════════════════════════════════════ -->
+<div class="bottom-lang-bar" id="bottomLangBar">
+  <div class="bottom-lang-switcher">
+    <span class="bottom-lang-label" id="bottomLangLabel">Language / اللغة</span>
+    <button class="bottom-lang-toggle" id="bottomLangToggle" onclick="toggleLanguage()">
+      <span class="toggle-flag" id="toggleFlag">🇸🇦</span>
+      <span id="toggleText">العربية</span>
+    </button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <img src="assets/logo.png" alt="English Academy logo" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span>Your Journey to<br>Fluent English</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features" data-key="nav_about">About</a></li>
+    <li><a href="#courses" data-key="nav_courses">Courses</a></li>
+    <li><a href="#gallery" data-key="nav_gallery">Gallery</a></li>
+    <li><a href="#testimonials" data-key="nav_reviews">Parents' Reviews</a></li>
+    <li><a href="#contact" data-key="nav_contact">Contact Us</a></li>
+    <li><a href="#registration" class="nav-cta" data-key="nav_register">Register Now 🎓</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" data-key="nav_about" onclick="toggleMenu()">About</a>
+  <a href="#courses" data-key="nav_courses" onclick="toggleMenu()">Courses</a>
+  <a href="#gallery" data-key="nav_gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#testimonials" data-key="nav_reviews" onclick="toggleMenu()">Parents' Reviews</a>
+  <a href="#contact" data-key="nav_contact" onclick="toggleMenu()">Contact Us</a>
+  <a href="#registration" data-key="nav_register" onclick="toggleMenu()">🎓 Register Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="floating-letters">
+    <div class="fl">A</div>
+    <div class="fl">B</div>
+    <div class="fl">C</div>
+    <div class="fl">📚</div>
+    <div class="fl">✏️</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge" data-key="hero_badge">
+      🏆 Private academy for children's English foundation
+    </div>
+    <h1 class="hero-title">
+      <span data-key="hero_title1">Your Journey to Fluent English</span><br>
+      <span class="highlight" data-key="hero_title2">With Miss Meriem</span>
+    </h1>
+    <p class="hero-subtitle" data-key="hero_subtitle">
+      Professional lessons for children from A1 to B1, designed to be modern, fun, and reassuring for parents.
+    </p>
+    <div class="hero-btns">
+      <a href="#registration" class="btn-primary" data-key="hero_btn_register">🎓 Register Now</a>
+      <a href="https://wa.me/213782687072" class="btn-secondary" target="_blank" data-key="hero_btn_whatsapp">💬 Chat on WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">+500</span><span class="lbl" data-key="stat1">Children enrolled</span></div>
+      <div class="hero-stat"><span class="num">7–25</span><span class="lbl" data-key="stat2">Ages</span></div>
+      <div class="hero-stat"><span class="num">4 days · 1h30</span><span class="lbl" data-key="stat3">Weekly schedule</span></div>
+      <div class="hero-stat"><span class="num">98%</span><span class="lbl" data-key="stat4">Parent satisfaction</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-illustration">📖</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="text-center">
+    <div class="section-tag" data-key="features_tag">✨ About the Program</div>
+    <h2 class="section-title" data-key="features_title">A premium learning path inspired by international academies</h2>
+    <p class="section-subtitle" data-key="features_subtitle">We guide each child from A1 to B1 with clear explanations, interactive activities, and reassuring parent communication.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">📝</div>
+      <div class="feature-title" data-key="feature1_title">A1 foundation from zero</div>
+      <div class="feature-desc" data-key="feature1_desc">We begin with letters, sounds, and first words in a child-friendly way that builds confidence early.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🗣️</div>
+      <div class="feature-title" data-key="feature2_title">A2 development</div>
+      <div class="feature-desc" data-key="feature2_desc">We expand everyday sentences and core grammar with practice in listening, speaking, and reading.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">📚</div>
+      <div class="feature-title" data-key="feature3_title">B1 improvement</div>
+      <div class="feature-desc" data-key="feature3_desc">We strengthen conversation, writing, and reading comprehension through a steady, supportive process.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🎮</div>
+      <div class="feature-title" data-key="feature4_title">Correct pronunciation</div>
+      <div class="feature-desc" data-key="feature4_desc">We correct letter and word pronunciation from the very first lesson for clear speaking habits.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">👥</div>
+      <div class="feature-title" data-key="feature5_title">Reading and writing</div>
+      <div class="feature-desc" data-key="feature5_desc">Structured reading and writing practice gives children stronger academic confidence.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title" data-key="feature6_title">Fun interactive activities</div>
+      <div class="feature-desc" data-key="feature6_desc">Educational games, flashcards, and smart exercises keep the lesson engaging from start to finish.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">👨‍👩‍👧‍👦</div>
+      <div class="feature-title" data-key="feature7_title">Continuous parent follow-up</div>
+      <div class="feature-desc" data-key="feature7_desc">Regular updates and clear recommendations help families support learning at home.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="text-center">
+    <div class="section-tag" data-key="courses_tag">📚 Learning Paths</div>
+    <h2 class="section-title" data-key="courses_title">Choose the right level for your child: A1, A2, or B1</h2>
+    <p class="section-subtitle" data-key="courses_subtitle">Three clear and connected learning levels designed to show real progress and reassure parents.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <div class="course-header">
+        <span class="course-badge">🌱 A1</span>
+        <div class="course-emoji">🔤</div>
+        <div class="course-level" data-key="course1_level">Foundation Level</div>
+        <div class="course-name" data-key="course1_name">Basics of English</div>
+      </div>
+      <div class="course-body">
+        <ul class="course-features">
+          <li><span class="check-icon">✓</span><span data-key="course1_feat1">Basics of English</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course1_feat2">Alphabet & numbers</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course1_feat3">Simple vocabulary</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course1_feat4">Fun phonics & songs</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course1_feat5">Greetings and classroom words</span></li>
+        </ul>
+        <button class="btn-course" onclick="document.getElementById('registration').scrollIntoView({behavior:'smooth'})" data-key="register_btn">Register Now</button>
+      </div>
+    </div>
+    <div class="course-card reveal reveal-delay-1">
+      <div class="course-header">
+        <span class="course-badge">⭐ A2</span>
+        <div class="course-emoji">📖</div>
+        <div class="course-level" data-key="course2_level">Growth Level</div>
+        <div class="course-name" data-key="course2_name">Building Confidence</div>
+      </div>
+      <div class="course-body">
+        <ul class="course-features">
+          <li><span class="check-icon">✓</span><span data-key="course2_feat1">Simple sentences</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course2_feat2">Basic conversations</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course2_feat3">Grammar introduction</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course2_feat4">Reading short texts</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course2_feat5">Writing guided phrases</span></li>
+        </ul>
+        <button class="btn-course" onclick="document.getElementById('registration').scrollIntoView({behavior:'smooth'})" data-key="register_btn">Register Now</button>
+      </div>
+    </div>
+    <div class="course-card reveal reveal-delay-2">
+      <div class="course-header">
+        <span class="course-badge">🚀 B1</span>
+        <div class="course-emoji">🎓</div>
+        <div class="course-level" data-key="course3_level">Progress Level</div>
+        <div class="course-name" data-key="course3_name">Independent English</div>
+      </div>
+      <div class="course-body">
+        <ul class="course-features">
+          <li><span class="check-icon">✓</span><span data-key="course3_feat1">Intermediate speaking</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course3_feat2">Writing paragraphs</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course3_feat3">Reading comprehension</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course3_feat4">Discussion tasks</span></li>
+          <li><span class="check-icon">✓</span><span data-key="course3_feat5">Test preparation</span></li>
+        </ul>
+        <button class="btn-course" onclick="document.getElementById('registration').scrollIntoView({behavior:'smooth'})" data-key="register_btn">Register Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOUNT BANNER -->
+<section id="discount">
+  <div class="discount-bg"></div>
+  <div class="discount-content reveal">
+    <div class="discount-badge-wrap">🎉</div>
+    <div class="discount-percent">30%</div>
+    <div class="discount-title" data-key="discount_title">30% summer holiday discount</div>
+    <div class="discount-desc" data-key="discount_desc">Limited seats for this intake. Reserve now before the countdown ends.</div>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-days">15</div><div class="cd-lbl" data-key="days">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">08</div><div class="cd-lbl" data-key="hours">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">30</div><div class="cd-lbl" data-key="minutes">Minutes</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lbl" data-key="seconds">Seconds</div></div>
+    </div>
+    <a href="#registration" class="btn-primary" style="font-size:18px; padding:16px 40px;" data-key="claim_offer">🎓 Claim the offer now</a>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="registration">
+  <div class="text-center">
+    <div class="section-tag" data-key="reg_tag">📋 Registration</div>
+    <h2 class="section-title" data-key="reg_title">Registration Form</h2>
+    <p class="section-subtitle" data-key="reg_subtitle">Fill out the form and we will contact you within 24 hours to confirm enrollment and the right level.</p>
+  </div>
+  <div class="reg-container">
+    <div class="reg-header">
+      <h3 data-key="reg_header_title">📝 Customer Information</h3>
+      <p data-key="reg_header_sub">Please complete the required fields carefully. Email remains optional.</p>
+    </div>
+    <div class="reg-form" id="regFormWrap">
+      <form id="regForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label data-key="label_student_name">Student Name <span>*</span></label>
+            <input type="text" id="childName" placeholder="Enter the student's name" required>
+          </div>
+          <div class="form-group">
+            <label data-key="label_gender">Gender <span>*</span></label>
+            <select id="gender" required>
+              <option value="" data-key="select_gender">Select gender</option>
+              <option value="Male" data-key="male">Male</option>
+              <option value="Female" data-key="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-key="label_age">Age <span>*</span></label>
+            <select id="childAge" required>
+              <option value="" data-key="select_age">Select age</option>
+              <option value="7 years">7 years</option>
+              <option value="8 years">8 years</option>
+              <option value="9 years">9 years</option>
+              <option value="10 years">10 years</option>
+              <option value="11 years">11 years</option>
+              <option value="12 years">12 years</option>
+              <option value="13 years">13 years</option>
+              <option value="14 years">14 years</option>
+              <option value="15 years">15 years</option>
+              <option value="16 years">16 years</option>
+              <option value="17 years">17 years</option>
+              <option value="18 years">18 years</option>
+              <option value="19 years">19 years</option>
+              <option value="20 years">20 years</option>
+              <option value="21 years">21 years</option>
+              <option value="22 years">22 years</option>
+              <option value="23 years">23 years</option>
+              <option value="24 years">24 years</option>
+              <option value="25 years">25 years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-key="label_parent_name">Parent Name <span>*</span></label>
+            <input type="text" id="parentName" placeholder="Parent's full name" required>
+          </div>
+          <div class="form-group">
+            <label data-key="label_phone">Phone Number <span>*</span></label>
+            <input type="tel" id="phone" placeholder="0782687072" required>
+          </div>
+          <div class="form-group">
+            <label data-key="label_email">Email <span style="color:var(--text-light);">(optional)</span></label>
+            <input type="email" id="email" placeholder="example@email.com">
+          </div>
+          <div class="form-group">
+            <label data-key="label_study_mode">Study Mode <span>*</span></label>
+            <select id="studyMode" required onchange="updatePrice()">
+              <option value="" data-key="select_mode">Select study mode</option>
+              <option value="In person" data-key="in_person">In person</option>
+              <option value="Online" data-key="online">Online</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-key="label_level">English Level <span>*</span></label>
+            <select id="englishLevel" required>
+              <option value="" data-key="select_level">Select level</option>
+              <option value="Beginner" data-key="beginner">Beginner</option>
+              <option value="Intermediate" data-key="intermediate">Intermediate</option>
+              <option value="Advanced" data-key="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-key="label_exp">Do you have previous English learning experience? <span>*</span></label>
+            <select id="previousExperience" required>
+              <option value="" data-key="select_exp">Select an answer</option>
+              <option value="Yes" data-key="yes">Yes</option>
+              <option value="No" data-key="no">No</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label data-key="label_notes">Additional Information</label>
+            <textarea id="notes" placeholder="Any notes or questions..."></textarea>
+          </div>
+        </div>
+        <div id="priceBox" class="price-info" style="display: none;">
+          <div class="price-label" data-key="monthly_fee">💰 Monthly Fee</div>
+          <div class="price-amount" id="priceAmount">0 <small>DA</small></div>
+        </div>
+        <button type="submit" class="btn-submit" data-key="submit_btn"><i class="fas fa-paper-plane"></i> Submit Registration Request</button>
+      </form>
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h4 data-key="success_title">Registration submitted successfully! 🎉</h4>
+        <p data-key="success_msg">Your registration request has been sent. We will contact you soon.</p>
+        <br>
+        <a href="https://wa.me/213782687072" class="btn-primary" style="display:inline-flex; margin-top:12px;" data-key="whatsapp_contact">💬 Contact us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="text-center">
+    <div class="section-tag" data-key="gallery_tag">🖼️ Gallery</div>
+    <h2 class="section-title" data-key="gallery_title">Inside our learning environment</h2>
+    <p class="section-subtitle" data-key="gallery_subtitle">Moments from a fun and productive learning journey with our students.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('Story reading session 📖')"><div class="gi-emoji">📖</div><div class="gi-label" data-key="gallery1">Reading session</div></div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('Fun learning games 🎮')"><div class="gi-emoji">🎮</div><div class="gi-label" data-key="gallery2">Learning games</div></div>
+    <div class="gallery-item reveal" onclick="openLightbox('Writing exercises ✍️')"><div class="gi-emoji">✍️</div><div class="gi-label" data-key="gallery3">Writing exercises</div></div>
+    <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('Role play and conversation 🗣️')"><div class="gi-emoji">🗣️</div><div class="gi-label" data-key="gallery4">Speaking practice</div></div>
+    <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('Graduation celebration 🎓')"><div class="gi-emoji">🎓</div><div class="gi-label" data-key="gallery5">Graduation day</div></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <div style="font-size:80px; margin-bottom:16px;" id="lbEmoji">📖</div>
+    <h3 style="font-size:20px; font-weight:800; color:var(--text-dark); margin-bottom:8px;" id="lbTitle" data-key="lightbox_title">Title</h3>
+    <p style="font-size:14px; color:var(--text-mid);" data-key="lightbox_desc">From our children's English foundation program activities</p>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="text-center">
+    <div class="section-tag" data-key="testimonials_tag">💬 Parents' Reviews</div>
+    <h2 class="section-title" data-key="testimonials_title">What do parents say?</h2>
+    <p class="section-subtitle" data-key="testimonials_subtitle">Real feedback from families who benefited from our program.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="testimonial-text" data-key="testimonial1">My son learned to read English in a very short time! I did not expect such fast progress. The teacher is very patient and dedicated.</p><div class="testimonial-author"><div class="author-avatar">A</div><div><div class="author-name" data-key="author1_name">Mrs. Abdullah</div><div class="author-role" data-key="author1_role">Parent of a student - Intermediate</div></div></div></div>
+    <div class="testimonial-card reveal reveal-delay-1"><div class="stars">★★★★★</div><p class="testimonial-text" data-key="testimonial2">The teaching method is excellent and the children love the classes. My daughter even asks to go by herself! A truly professional program.</p><div class="testimonial-author"><div class="author-avatar">S</div><div><div class="author-name" data-key="author2_name">Mrs. Salma</div><div class="author-role" data-key="author2_role">Parent of a student - Beginner</div></div></div></div>
+    <div class="testimonial-card reveal reveal-delay-2"><div class="stars">★★★★★</div><p class="testimonial-text" data-key="testimonial3">The best program for building children's English skills. Regular follow-up with parents gives us peace of mind and we see weekly progress.</p><div class="testimonial-author"><div class="author-avatar">M</div><div><div class="author-name" data-key="author3_name">Mr. Mohammed</div><div class="author-role" data-key="author3_role">Parent of a student - Advanced</div></div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="text-center">
+    <div class="section-tag" data-key="faq_tag">❓ FAQ</div>
+    <h2 class="section-title" data-key="faq_title">Frequently asked questions</h2>
+    <p class="section-subtitle" data-key="faq_subtitle">Answers to the most common questions from parents.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq1_q">What is the right age for a child to join the program?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq1_a">We accept students aged 7 to 25. Groups and materials are adapted to each age and level so every student learns at their pace.</div></div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq2_q">Is there a placement test?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq2_a">Yes. Every child completes a simple, friendly assessment to determine the right level and join the correct group.</div></div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq3_q">Are the lessons in person or online?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq3_a">We offer both: in-person classes at our center and online classes for families who prefer learning from home. The same quality and care apply in both options.</div></div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq4_q">How many classes are there each week?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq4_a">Our standard program runs 4 days per week with lessons of 1 hour 30 minutes each. We may offer flexible schedules on request.</div></div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq5_q">How do I register?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq5_a">You can register through the form on the website or by contacting us directly on WhatsApp. We will respond within 24 hours to confirm enrollment and schedule details.</div></div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q"><span data-key="faq6_q">Is there follow-up with parents?</span><span class="faq-arrow">▾</span></div><div class="faq-a" data-key="faq6_a">Absolutely. We send weekly progress reports that highlight strengths and areas for improvement, and parents can contact the teacher anytime.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="text-center">
+    <div class="section-tag" data-key="contact_tag">📞 Contact Us</div>
+    <h2 class="section-title" data-key="contact_title">We are here to help</h2>
+    <p class="section-subtitle" data-key="contact_subtitle">Reach out in any way you prefer and we will respond as soon as possible.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:0782687072" class="contact-card"><div class="contact-icon ci-phone"><i class="fas fa-phone-alt"></i></div><div><div class="contact-label" data-key="phone_label">Phone</div><div class="contact-value">0782687072</div></div></a>
+      <a href="https://wa.me/213782687072" class="contact-card" target="_blank"><div class="contact-icon ci-wa"><i class="fab fa-whatsapp"></i></div><div><div class="contact-label" data-key="whatsapp_label">WhatsApp</div><div class="contact-value">0782687072</div></div></a>
+      <a href="mailto:aitoualiteacher@gmail.com" class="contact-card"><div class="contact-icon ci-email"><i class="fas fa-envelope"></i></div><div><div class="contact-label" data-key="email_label">Email</div><div class="contact-value">aitoualiteacher@gmail.com</div></div></a>
+      <div class="contact-card" style="cursor:default;"><div class="contact-icon ci-location"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-label" data-key="address_label">Address</div><div class="contact-value">Cité 1462 AADL, Bâtiment 38, 6ème étage, Porte 22, Aïn El Malha, Gué de Constantine, Algeria</div></div></div>
+    </div>
+    <div class="map-container">
+      <iframe title="Google Maps" src="https://www.google.com/maps?q=Cit%C3%A9+1462+AADL+B%C3%A2timent+38+6%C3%A8me+%C3%A9tage+Porte+22+A%C3%AFn+El+Malha+Gu%C3%A9+de+Constantine+Algeria&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo-text" data-key="footer_brand">🌟 Your Journey to Fluent English</div><p data-key="footer_desc">Learn English fluently and confidently with Miss Meriem. A professional program for students aged 7–25, designed to build skills and encourage success.</p><div class="footer-social"><a href="https://www.instagram.com/miss_meriem__/?utm_source=ig_web_button_share_sheet" class="social-btn" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://wa.me/213782687072" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+    <div class="footer-col"><h5 data-key="footer_quick">Quick Links</h5><ul><li><a href="#hero" data-key="footer_home">Home</a></li><li><a href="#features" data-key="footer_about">About</a></li><li><a href="#courses" data-key="footer_courses">Courses</a></li><li><a href="#registration" data-key="footer_register">Registration</a></li></ul></div>
+    <div class="footer-col"><h5 data-key="footer_levels">Our Levels</h5><ul><li><a href="#courses" data-key="footer_a1">A1 Level</a></li><li><a href="#courses" data-key="footer_a2">A2 Level</a></li><li><a href="#courses" data-key="footer_b1">B1 Level</a></li><li><a href="#faq" data-key="footer_faq">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5 data-key="footer_contact">Contact</h5><ul><li><a href="tel:0782687072" data-key="footer_call">📞 Call us</a></li><li><a href="https://wa.me/213782687072" data-key="footer_whatsapp">💬 WhatsApp</a></li><li><a href="#gallery" data-key="footer_gallery">🖼️ Gallery</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span data-key="copyright">© 2026 English Academy for Children — All rights reserved</span></div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/213782687072" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// ════════════════════════════════════════
+// TRANSLATIONS
+// ════════════════════════════════════════
+const translations = {
+  en: {
+    nav_about: "About", nav_courses: "Courses", nav_gallery: "Gallery",
+    nav_reviews: "Parents' Reviews", nav_contact: "Contact Us",
+    nav_register: "Register Now 🎓",
+    hero_badge: "🏆 Private academy for children's English foundation",
+    hero_title1: "Your Journey to Fluent English",
+    hero_title2: "With Miss Meriem",
+    hero_subtitle: "Professional lessons for children from A1 to B1, designed to be modern, fun, and reassuring for parents.",
+    hero_btn_register: "🎓 Register Now",
+    hero_btn_whatsapp: "💬 Chat on WhatsApp",
+    stat1: "Children enrolled", stat2: "Ages", stat3: "Weekly schedule", stat4: "Parent satisfaction",
+    features_tag: "✨ About the Program",
+    features_title: "A premium learning path inspired by international academies",
+    features_subtitle: "We guide each child from A1 to B1 with clear explanations, interactive activities, and reassuring parent communication.",
+    feature1_title: "A1 foundation from zero",
+    feature1_desc: "We begin with letters, sounds, and first words in a child-friendly way that builds confidence early.",
+    feature2_title: "A2 development",
+    feature2_desc: "We expand everyday sentences and core grammar with practice in listening, speaking, and reading.",
+    feature3_title: "B1 improvement",
+    feature3_desc: "We strengthen conversation, writing, and reading comprehension through a steady, supportive process.",
+    feature4_title: "Correct pronunciation",
+    feature4_desc: "We correct letter and word pronunciation from the very first lesson for clear speaking habits.",
+    feature5_title: "Reading and writing",
+    feature5_desc: "Structured reading and writing practice gives children stronger academic confidence.",
+    feature6_title: "Fun interactive activities",
+    feature6_desc: "Educational games, flashcards, and smart exercises keep the lesson engaging from start to finish.",
+    feature7_title: "Continuous parent follow-up",
+    feature7_desc: "Regular updates and clear recommendations help families support learning at home.",
+    courses_tag: "📚 Learning Paths",
+    courses_title: "Choose the right level for your child: A1, A2, or B1",
+    courses_subtitle: "Three clear and connected learning levels designed to show real progress and reassure parents.",
+    course1_level: "Foundation Level", course1_name: "Basics of English",
+    course1_feat1: "Basics of English", course1_feat2: "Alphabet & numbers",
+    course1_feat3: "Simple vocabulary", course1_feat4: "Fun phonics & songs",
+    course1_feat5: "Greetings and classroom words",
+    course2_level: "Growth Level", course2_name: "Building Confidence",
+    course2_feat1: "Simple sentences", course2_feat2: "Basic conversations",
+    course2_feat3: "Grammar introduction", course2_feat4: "Reading short texts",
+    course2_feat5: "Writing guided phrases",
+    course3_level: "Progress Level", course3_name: "Independent English",
+    course3_feat1: "Intermediate speaking", course3_feat2: "Writing paragraphs",
+    course3_feat3: "Reading comprehension", course3_feat4: "Discussion tasks",
+    course3_feat5: "Test preparation",
+    register_btn: "Register Now",
+    discount_title: "30% summer holiday discount",
+    discount_desc: "Limited seats for this intake. Reserve now before the countdown ends.",
+    days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+    claim_offer: "🎓 Claim the offer now",
+    reg_tag: "📋 Registration", reg_title: "Registration Form",
+    reg_subtitle: "Fill out the form and we will contact you within 24 hours to confirm enrollment and the right level.",
+    reg_header_title: "📝 Customer Information",
+    reg_header_sub: "Please complete the required fields carefully. Email remains optional.",
+    label_student_name: "Student Name <span>*</span>", label_gender: "Gender <span>*</span>",
+    select_gender: "Select gender", male: "Male", female: "Female",
+    label_age: "Age <span>*</span>", select_age: "Select age",
+    label_parent_name: "Parent Name <span>*</span>",
+    label_phone: "Phone Number <span>*</span>",
+    label_email: "Email <span style=\"color:var(--text-light);\">(optional)</span>",
+    label_study_mode: "Study Mode <span>*</span>", select_mode: "Select study mode",
+    in_person: "In person", online: "Online",
+    label_level: "English Level <span>*</span>", select_level: "Select level",
+    beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced",
+    label_exp: "Do you have previous English learning experience? <span>*</span>",
+    select_exp: "Select an answer", yes: "Yes", no: "No",
+    label_notes: "Additional Information", monthly_fee: "💰 Monthly Fee",
+    submit_btn: "Submit Registration Request",
+    success_title: "Registration submitted successfully! 🎉",
+    success_msg: "Your registration request has been sent. We will contact you soon.",
+    whatsapp_contact: "💬 Contact us on WhatsApp",
+    gallery_tag: "🖼️ Gallery", gallery_title: "Inside our learning environment",
+    gallery_subtitle: "Moments from a fun and productive learning journey with our students.",
+    gallery1: "Reading session", gallery2: "Learning games", gallery3: "Writing exercises",
+    gallery4: "Speaking practice", gallery5: "Graduation day",
+    lightbox_title: "Title",
+    lightbox_desc: "From our children's English foundation program activities",
+    testimonials_tag: "💬 Parents' Reviews", testimonials_title: "What do parents say?",
+    testimonials_subtitle: "Real feedback from families who benefited from our program.",
+    testimonial1: "My son learned to read English in a very short time! I did not expect such fast progress. The teacher is very patient and dedicated.",
+    author1_name: "Mrs. Abdullah", author1_role: "Parent of a student - Intermediate",
+    testimonial2: "The teaching method is excellent and the children love the classes. My daughter even asks to go by herself! A truly professional program.",
+    author2_name: "Mrs. Salma", author2_role: "Parent of a student - Beginner",
+    testimonial3: "The best program for building children's English skills. Regular follow-up with parents gives us peace of mind and we see weekly progress.",
+    author3_name: "Mr. Mohammed", author3_role: "Parent of a student - Advanced",
+    faq_tag: "❓ FAQ", faq_title: "Frequently asked questions",
+    faq_subtitle: "Answers to the most common questions from parents.",
+    faq1_q: "What is the right age for a child to join the program?",
+    faq1_a: "We accept students aged 7 to 25. Groups and materials are adapted to each age and level so every student learns at their pace.",
+    faq2_q: "Is there a placement test?",
+    faq2_a: "Yes. Every child completes a simple, friendly assessment to determine the right level and join the correct group.",
+    faq3_q: "Are the lessons in person or online?",
+    faq3_a: "We offer both: in-person classes at our center and online classes for families who prefer learning from home.",
+    faq4_q: "How many classes are there each week?",
+    faq4_a: "Our standard program runs 4 days per week with lessons of 1 hour 30 minutes each.",
+    faq5_q: "How do I register?",
+    faq5_a: "You can register through the form on the website or by contacting us directly on WhatsApp.",
+    faq6_q: "Is there follow-up with parents?",
+    faq6_a: "Absolutely. We send weekly progress reports and parents can contact the teacher anytime.",
+    contact_tag: "📞 Contact Us", contact_title: "We are here to help",
+    contact_subtitle: "Reach out in any way you prefer and we will respond as soon as possible.",
+    phone_label: "Phone", whatsapp_label: "WhatsApp", email_label: "Email", address_label: "Address",
+    footer_brand: "🌟 Your Journey to Fluent English",
+    footer_desc: "Learn English fluently and confidently with Miss Meriem. A professional program for students aged 7–25.",
+    footer_quick: "Quick Links", footer_home: "Home", footer_about: "About",
+    footer_courses: "Courses", footer_register: "Registration",
+    footer_levels: "Our Levels", footer_a1: "A1 Level", footer_a2: "A2 Level",
+    footer_b1: "B1 Level", footer_faq: "FAQ", footer_contact: "Contact",
+    footer_call: "📞 Call us", footer_whatsapp: "💬 WhatsApp", footer_gallery: "🖼️ Gallery",
+    copyright: "© 2026 English Academy for Children — All rights reserved"
+  },
+  ar: {
+    nav_about: "حول البرنامج", nav_courses: "المستويات", nav_gallery: "المعرض",
+    nav_reviews: "آراء الأولياء", nav_contact: "اتصل بنا", nav_register: "سجل الآن 🎓",
+    hero_badge: "🏆 أكاديمية خاصة لتأسيس الأطفال في اللغة الإنجليزية",
+    hero_title1: "رحلتك إلى اللغة الإنجليزية بطلاقة",
+    hero_title2: "مع الآنسة مريم",
+    hero_subtitle: "دروس احترافية للأطفال من المستوى A1 إلى B1، مصممة بأسلوب عصري وممتع ومطمئن للآباء.",
+    hero_btn_register: "🎓 سجل الآن",
+    hero_btn_whatsapp: "💬 دردش عبر واتساب",
+    stat1: "طفل مسجل", stat2: "السنوات", stat3: "4 أيام · 1.5 ساعة أسبوعياً", stat4: "رضا الأولياء",
+    features_tag: "✨ عن البرنامج",
+    features_title: "مسار تعليمي متميز مستوحى من الأكاديميات العالمية",
+    features_subtitle: "نوجه كل طفل من A1 إلى B1 عبر شروحات واضحة وأنشطة تفاعلية وتواصل مطمئن مع أولياء الأمور.",
+    feature1_title: "تأسيس A1 من الصفر",
+    feature1_desc: "نبدأ بالحروف والأصوات والكلمات الأولى بطريقة محببة للأطفال تبني الثقة مبكراً.",
+    feature2_title: "تطوير A2",
+    feature2_desc: "نوسع الجمل اليومية والقواعد الأساسية مع تمارين الاستماع والتحدث والقراءة.",
+    feature3_title: "تحسين B1",
+    feature3_desc: "نعزز المحادثة والكتابة واستيعاب القراءة عبر عملية داعمة ومنتظمة.",
+    feature4_title: "النطق الصحيح",
+    feature4_desc: "نصحح نطق الحروف والكلمات منذ الدرس الأول لعادات نطق سليمة.",
+    feature5_title: "القراءة والكتابة",
+    feature5_desc: "تمارين منظمة للقراءة والكتابة تمنح الطفل ثقة أكاديمية أقوى.",
+    feature6_title: "أنشطة تفاعلية ممتعة",
+    feature6_desc: "ألعاب تعليمية وبطاقات وتمارين ذكية تجعل الدرس مشوقاً من البداية إلى النهاية.",
+    feature7_title: "متابعة مستمرة مع الأولياء",
+    feature7_desc: "تحديثات منتظمة وتوصيات واضحة تساعد الأسر في دعم التعلم في المنزل.",
+    courses_tag: "📚 مسارات التعلم",
+    courses_title: "اختر المستوى المناسب لطفلك: A1, A2 أو B1",
+    courses_subtitle: "ثلاثة مستويات تعلم واضحة ومتصلة تظهر تقدماً حقيقياً وتطمئن أولياء الأمور.",
+    course1_level: "المستوى التأسيسي", course1_name: "أساسيات الإنجليزية",
+    course1_feat1: "أساسيات الإنجليزية", course1_feat2: "الحروف والأرقام",
+    course1_feat3: "مفردات بسيطة", course1_feat4: "فونكس وأغاني ممتعة",
+    course1_feat5: "تحيات وكلمات الصف",
+    course2_level: "مستوى النمو", course2_name: "بناء الثقة",
+    course2_feat1: "جمل بسيطة", course2_feat2: "محادثات أساسية",
+    course2_feat3: "مقدمة في القواعد", course2_feat4: "قراءة نصوص قصيرة",
+    course2_feat5: "كتابة عبارات موجهة",
+    course3_level: "مستوى التقدم", course3_name: "إنجليزية مستقلة",
+    course3_feat1: "تحدث بمستوى متوسط", course3_feat2: "كتابة فقرات",
+    course3_feat3: "فهم المقروء", course3_feat4: "مهام مناقشة",
+    course3_feat5: "تحضير للاختبارات",
+    register_btn: "سجل الآن",
+    discount_title: "خصم 30% بمناسبة العطلة الصيفية",
+    discount_desc: "مقاعد محدودة لهذه الدفعة. احجز الآن قبل انتهاء العد التنازلي.",
+    days: "يوم", hours: "ساعة", minutes: "دقيقة", seconds: "ثانية",
+    claim_offer: "🎓 احصل على العرض الآن",
+    reg_tag: "📋 التسجيل", reg_title: "نموذج التسجيل",
+    reg_subtitle: "املأ النموذج وسنقوم بالاتصال بك خلال 24 ساعة لتأكيد التسجيل وتحديد المستوى المناسب.",
+    reg_header_title: "📝 معلومات العميل",
+    reg_header_sub: "يرجى تعبئة الحقول المطلوبة بعناية. البريد الإلكتروني اختياري.",
+    label_student_name: "اسم الطالب <span>*</span>", label_gender: "الجنس <span>*</span>",
+    select_gender: "اختر الجنس", male: "ذكر", female: "أنثى",
+    label_age: "العمر <span>*</span>", select_age: "اختر العمر",
+    label_parent_name: "اسم ولي الأمر <span>*</span>",
+    label_phone: "رقم الهاتف <span>*</span>",
+    label_email: "البريد الإلكتروني <span style=\"color:var(--text-light);\">(اختياري)</span>",
+    label_study_mode: "نمط الدراسة <span>*</span>", select_mode: "اختر نمط الدراسة",
+    in_person: "حضوري", online: "عن بعد",
+    label_level: "المستوى في الإنجليزية <span>*</span>", select_level: "اختر المستوى",
+    beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم",
+    label_exp: "هل لديك خبرة سابقة في تعلم الإنجليزية؟ <span>*</span>",
+    select_exp: "اختر الإجابة", yes: "نعم", no: "لا",
+    label_notes: "معلومات إضافية", monthly_fee: "💰 الرسوم الشهرية",
+    submit_btn: "إرسال طلب التسجيل",
+    success_title: "تم إرسال التسجيل بنجاح! 🎉",
+    success_msg: "تم إرسال طلب التسجيل الخاص بك. سنتصل بك قريباً.",
+    whatsapp_contact: "💬 اتصل بنا عبر واتساب",
+    gallery_tag: "🖼️ المعرض", gallery_title: "داخل بيئة التعلم لدينا",
+    gallery_subtitle: "لحظات من رحلة تعلم ممتعة ومثمرة مع طلابنا.",
+    gallery1: "جلسة قراءة", gallery2: "ألعاب تعليمية", gallery3: "تمارين كتابة",
+    gallery4: "محادثة", gallery5: "يوم التخرج",
+    lightbox_title: "العنوان",
+    lightbox_desc: "من أنشطة برنامج تأسيس اللغة الإنجليزية لأطفالنا",
+    testimonials_tag: "💬 آراء الأولياء", testimonials_title: "ماذا يقول أولياء الأمور؟",
+    testimonials_subtitle: "ملاحظات حقيقية من عائلات استفادت من برنامجنا.",
+    testimonial1: "تعلم ابني قراءة الإنجليزية في وقت قصير جداً! لم أتوقع هذا التقدم السريع. المعلمة صبورة ومخلصة جداً.",
+    author1_name: "السيد عبد الله", author1_role: "والد طالب - مستوى متوسط",
+    testimonial2: "طريقة التدريس ممتازة والأطفال يحبون الحصص. ابنتي تطلب الذهاب بنفسها! برنامج احترافي حقاً.",
+    author2_name: "السيدة سلمى", author2_role: "والدة طالبة - مستوى مبتدئ",
+    testimonial3: "أفضل برنامج لبناء مهارات الأطفال في الإنجليزية. المتابعة المنتظمة مع الأولياء تريح البال ونرى تقدماً أسبوعياً.",
+    author3_name: "السيد محمد", author3_role: "والد طالب - مستوى متقدم",
+    faq_tag: "❓ الأسئلة الشائعة", faq_title: "الأسئلة الأكثر شيوعاً",
+    faq_subtitle: "إجابات على أكثر الأسئلة شيوعاً من أولياء الأمور.",
+    faq1_q: "ما هو السن المناسب للطفل للانضمام إلى البرنامج؟",
+    faq1_a: "نقبل الطلاب من سن 7 إلى 25 سنة. يتم تكييف المجموعات والمواد حسب كل عمر ومستوى.",
+    faq2_q: "هل هناك اختبار تحديد مستوى؟",
+    faq2_a: "نعم. كل طفل يكمل تقييماً بسيطاً وودياً لتحديد المستوى المناسب.",
+    faq3_q: "هل الدروس حضورية أم عبر الإنترنت؟",
+    faq3_a: "نقدم كلاً من: دروس حضورية في مركزنا ودروس عبر الإنترنت للعائلات التي تفضل التعلم من المنزل.",
+    faq4_q: "كم عدد الحصص أسبوعياً؟",
+    faq4_a: "برنامجنا القياسي يعمل 4 أيام في الأسبوع مع حصص مدتها ساعة ونصف لكل منها.",
+    faq5_q: "كيف يمكنني التسجيل؟",
+    faq5_a: "يمكنك التسجيل من خلال النموذج الموجود على الموقع أو الاتصال بنا مباشرة عبر واتساب.",
+    faq6_q: "هل هناك متابعة مع أولياء الأمور؟",
+    faq6_a: "بالتأكيد. نرسل تقارير تقدم أسبوعية ويمكن لأولياء الأمور الاتصال بالمعلمة في أي وقت.",
+    contact_tag: "📞 اتصل بنا", contact_title: "نحن هنا للمساعدة",
+    contact_subtitle: "تواصل معنا بالطريقة التي تفضلها وسنرد في أقرب وقت ممكن.",
+    phone_label: "الهاتف", whatsapp_label: "واتساب", email_label: "البريد الإلكتروني", address_label: "العنوان",
+    footer_brand: "🌟 رحلتك إلى اللغة الإنجليزية بطلاقة",
+    footer_desc: "تعلم اللغة الإنجليزية بطلاقة وثقة مع الآنسة مريم. برنامج احترافي للطلاب من سن 7 إلى 25 سنة.",
+    footer_quick: "روابط سريعة", footer_home: "الرئيسية", footer_about: "حول البرنامج",
+    footer_courses: "المستويات", footer_register: "التسجيل",
+    footer_levels: "مستوياتنا", footer_a1: "مستوى A1", footer_a2: "مستوى A2",
+    footer_b1: "مستوى B1", footer_faq: "الأسئلة الشائعة", footer_contact: "اتصل بنا",
+    footer_call: "📞 اتصل بنا", footer_whatsapp: "💬 واتساب", footer_gallery: "🖼️ المعرض",
+    copyright: "© 2026 أكاديمية الإنجليزية للأطفال — جميع الحقوق محفوظة"
+  }
+};
+
+let currentLang = "en";
+let isTransitioning = false;
+
+// ════════════════════════════════════════
+// MODAL – LANGUAGE CHOOSER
+// ════════════════════════════════════════
+function chooseLang(lang) {
+  const overlay = document.getElementById('langModalOverlay');
+  overlay.classList.add('hiding');
+
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    // Show bottom bar with a slight delay for effect
+    setTimeout(() => {
+      document.getElementById('bottomLangBar').classList.add('visible');
+    }, 100);
+  }, 500);
+
+  currentLang = lang;
+  applyLanguage(lang);
+  localStorage.setItem('preferredLang', lang);
+}
+
+function updateBottomBar() {
+  // Show opposite language as switch option
+  if (currentLang === 'en') {
+    document.getElementById('toggleFlag').textContent = '🇸🇦';
+    document.getElementById('toggleText').textContent = 'العربية';
+    document.getElementById('bottomLangLabel').textContent = 'Language';
+  } else {
+    document.getElementById('toggleFlag').textContent = '🇺🇸';
+    document.getElementById('toggleText').textContent = 'English';
+    document.getElementById('bottomLangLabel').textContent = 'اللغة';
+  }
+}
+
+// ════════════════════════════════════════
+// APPLY LANGUAGE (update DOM)
+// ════════════════════════════════════════
+function applyLanguage(lang) {
+  currentLang = lang;
+
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const key = el.getAttribute("data-key");
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+
+  // Placeholders
+  document.querySelector("#childName").placeholder = lang === "ar" ? "أدخل اسم الطالب" : "Enter the student's name";
+  document.querySelector("#parentName").placeholder = lang === "ar" ? "اسم ولي الأمر الكامل" : "Parent's full name";
+  document.querySelector("#notes").placeholder = lang === "ar" ? "أي ملاحظات أو أسئلة..." : "Any notes or questions...";
+
+  // Select options
+  const genderSelect = document.querySelector("#gender");
+  if (genderSelect && genderSelect.options.length > 1) {
+    genderSelect.options[1].text = lang === "ar" ? "ذكر" : "Male";
+    genderSelect.options[2].text = lang === "ar" ? "أنثى" : "Female";
+  }
+  const levelSelect = document.querySelector("#englishLevel");
+  if (levelSelect && levelSelect.options.length > 1) {
+    levelSelect.options[1].text = lang === "ar" ? "مبتدئ" : "Beginner";
+    levelSelect.options[2].text = lang === "ar" ? "متوسط" : "Intermediate";
+    levelSelect.options[3].text = lang === "ar" ? "متقدم" : "Advanced";
+  }
+  const modeSelect = document.querySelector("#studyMode");
+  if (modeSelect && modeSelect.options.length > 1) {
+    modeSelect.options[1].text = lang === "ar" ? "حضوري" : "In person";
+    modeSelect.options[2].text = lang === "ar" ? "عن بعد" : "Online";
+  }
+  const expSelect = document.querySelector("#previousExperience");
+  if (expSelect && expSelect.options.length > 1) {
+    expSelect.options[1].text = lang === "ar" ? "نعم" : "Yes";
+    expSelect.options[2].text = lang === "ar" ? "لا" : "No";
+  }
+  const ageSelect = document.querySelector("#childAge");
+  if (ageSelect) {
+    for (let i = 1; i < ageSelect.options.length; i++) {
+      const val = ageSelect.options[i].value;
+      const num = val.replace(" years", "");
+      ageSelect.options[i].text = lang === "ar" ? num + " سنة" : val;
+    }
+  }
+
+  // RTL
+  if (lang === "ar") {
+    document.body.classList.add("rtl");
+    document.documentElement.setAttribute("dir", "rtl");
+  } else {
+    document.body.classList.remove("rtl");
+    document.documentElement.setAttribute("dir", "ltr");
+  }
+
+  updateBottomBar();
+}
+
+// ════════════════════════════════════════
+// TOGGLE (bottom bar)
+// ════════════════════════════════════════
+function toggleLanguage() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  document.body.classList.add("language-transition", "fade-out");
+  setTimeout(() => {
+    applyLanguage(currentLang === "en" ? "ar" : "en");
+    localStorage.setItem("preferredLang", currentLang);
+    document.body.classList.remove("fade-out");
+    setTimeout(() => {
+      document.body.classList.remove("language-transition");
+      isTransitioning = false;
+    }, 250);
+  }, 200);
+}
+
+// ════════════════════════════════════════
+// INIT ON LOAD
+// ════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', function() {
+  const savedLang = localStorage.getItem("preferredLang");
+
+  if (savedLang) {
+    // Skip modal, apply saved language directly
+    document.getElementById('langModalOverlay').style.display = 'none';
+    applyLanguage(savedLang);
+    document.getElementById('bottomLangBar').classList.add('visible');
+  } else {
+    // Show modal
+    applyLanguage('en'); // default state while modal shows
+  }
+
+  // Form submit
+  const form = document.getElementById('regForm');
+  if (form) form.addEventListener('submit', submitReg);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Countdown
+  const endDate = new Date();
+  endDate.setDate(endDate.getDate() + 15);
+  endDate.setHours(endDate.getHours() + 8);
+  endDate.setMinutes(endDate.getMinutes() + 30);
+  function updateCountdown() {
+    const diff = endDate - new Date();
+    if (diff <= 0) return;
+    document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+});
+
+// ════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════
+function updatePrice() {
+  const mode = document.getElementById('studyMode').value;
+  const box = document.getElementById('priceBox');
+  const amt = document.getElementById('priceAmount');
+  if (mode === 'Online') { amt.innerHTML = '4,500 <small>DA</small>'; box.style.display = 'block'; }
+  else if (mode === 'In person') { amt.innerHTML = '5,500 <small>DA</small>'; box.style.display = 'block'; }
+  else { box.style.display = 'none'; }
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function toggleFaq(item) {
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function openLightbox(title) {
+  const parts = title.split(' ');
+  const emoji = parts[parts.length - 1];
+  const text = parts.slice(0, -1).join(' ');
+  document.getElementById('lbEmoji').textContent = emoji;
+  document.getElementById('lbTitle').textContent = text;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ════════════════════════════════════════
+// FORM SUBMISSION
+// ════════════════════════════════════════
+async function submitReg(e) {
+  e.preventDefault();
+  const childName = document.getElementById('childName').value.trim();
+  const gender = document.getElementById('gender').value;
+  const age = document.getElementById('childAge').value;
+  const parentName = document.getElementById('parentName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const studyMode = document.getElementById('studyMode').value;
+  const level = document.getElementById('englishLevel').value;
+  const prevExp = document.getElementById('previousExperience').value;
+  const notes = document.getElementById('notes').value.trim();
+
+  if (!childName || !gender || !age || !parentName || !phone || !studyMode || !level || !prevExp) {
+    alert(currentLang === 'ar' ? 'يرجى تعبئة جميع الحقول المطلوبة (*).' : 'Please fill in all required fields (*).');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('entry.1200666222', childName);
+  formData.append('entry.1418001182', gender);
+  formData.append('entry.520231592', age);
+  formData.append('entry.1001637093', parentName);
+  formData.append('entry.890345830', phone);
+  formData.append('entry.1682073322', email);
+  formData.append('entry.620690837', studyMode);
+  formData.append('entry.182039178', level);
+  formData.append('entry.264471384', prevExp);
+  formData.append('entry.2022792518', notes);
+
+  const btn = document.querySelector('.btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'ar' ? 'جارٍ الإرسال...' : 'Sending...');
+
+  try {
+    await fetch(
+      'https://docs.google.com/forms/d/e/1FAIpQLSekUVqy9oKHNCGz78_FwHMc0DbqoEcCY1yis-xsaUeyZjkF1w/formResponse',
+      { method: 'POST', mode: 'no-cors', body: formData }
+    );
+    document.getElementById('regForm').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> ' + (currentLang === 'ar' ? 'إرسال طلب التسجيل' : 'Submit Registration Request');
+    alert(currentLang === 'ar' ? 'حدث خطأ. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.' : 'An error occurred. Please try again or contact us on WhatsApp.');
+  }
+}
+</script>
+</body>
+</html>
